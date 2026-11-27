@@ -1,28 +1,244 @@
-body {
+
+/* ==============================
+   AHMAD AUWAL ALIYU - PORTFOLIO
+   ============================== */
+
+:root {
+    --background: #080b18;
+    --surface: #11172b;
+    --surface-light: #1b2340;
+    --primary: #7957ff;
+    --gold: #e5bd63;
+    --text: #f5f5fa;
+    --muted: #a6aec5;
+}
+
+* {
     margin: 0;
-    font-family: Arial;
-    background: #0f172a;
-    color: white;
-    text-align: center;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
 }
 
 header {
-    padding: 40px;
-    background: #1e293b;
+    background: rgba(17, 23, 43, 0.96);
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-section {
-    padding: 20px;
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-ul {
+.logo {
+    color: var(--text);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
     list-style: none;
-    padding: 0;
+    gap: 28px;
 }
 
-li {
-    background: #334155;
-    margin: 10px;
-    padding: 10px;
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 75vh;
+    padding: 120px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top right, #30205e 0, transparent 40%),
+        var(--background);
+}
+
+.hero p:first-child {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    margin: 12px 0;
+}
+
+.hero h2 {
+    color: var(--primary);
+    font-size: clamp(20px, 3vw, 30px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 28px;
+    background: var(--primary);
+    color: white;
     border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #080b18;
+    transform: translateY(-3px);
+}
+
+section:not(.hero) {
+    padding: 80px 8%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section h2 {
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+#about p,
+#contact p {
+    color: var(--muted);
+    max-width: 750px;
+    margin: auto;
+}
+
+.skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skills-list span {
+    background: var(--surface-light);
+    color: var(--text);
+    padding: 12px 22px;
+    border: 1px solid rgba(121, 87, 255, 0.35);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.skills-list span:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.project-card {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.project-card h3 {
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.project-card a,
+#contact a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-card a:hover,
+#contact a:hover {
+    color: var(--primary);
+}
+
+#contact a {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+footer {
+    background: var(--surface);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 80px 6%;
+    }
+
+    section:not(.hero) {
+        padding: 60px 6%;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
 }
